@@ -1,6 +1,6 @@
 # Post-quantum kit: how to move off RSA
 
-[![Post-quantum kit: get off RSA](guia/assets/banner-en.jpg)](https://inematds.github.io/pos-quantico/guia/en/)
+[![Post-quantum kit: get off RSA](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pos-quantico/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ RSA and elliptic curves are the locks that protect almost the whole internet, an
 
 ## 📖 User guide
 
-Full guide (what it is, who it's for, how to get started): **https://inematds.github.io/pos-quantico/guia/en/**
+Full guide (what it is, who it's for, how to get started): **https://linnoff88-dev.github.io/arckhe-pos-quantico/guia/en/**
 
 ## To get started, paste this request into your AI
 
 Open Claude Code or Codex in any folder and paste:
 
 ```text
-Clone the repository https://github.com/inematds/pos-quantico (if the folder already exists, or if you are already inside it, update it with git pull) and read the README and the ROADMAP. Run the kit's test (./pqc teste) and tell me whether the measurement works on this machine. Then ask me where my code is and run the discovery with those folders (./pqc descobre --codigo <pasta>: it only lists, it measures nothing). Show me what it found, ask me if I have sites or servers it didn't find (a site at a hosting provider, a server in the cloud) and which of those addresses are mine and can be measured (save this in escopo.txt, from modelos/escopo.exemplo.txt, with the folders of my code in codigo lines and the outside sites and servers in site and ssh lines, so every round measures them without me repeating them), for how many years the data that goes through each one needs to stay secret and for how many years each signing key needs to stay valid (save this in segredo.txt, with separate "assinatura" lines for the keys, from modelos/segredo.exemplo.txt, so the report can apply Mosca's rule). Run the audit (./pqc auditoria: it uses escopo.txt on its own and only reads) and explain to me in simple language the four answers: what I have, what is vulnerable (the urgent part, key exchange and ciphers, and what can wait, signatures, except the long-lived keys), what could not be verified, and what changed since the last audit. Do not change any configuration or code before my yes. With my yes: build my plan from modelos/plano-migracao.md, prepare one swap at a time with a backup copy and test before applying, and run the audit again at the end to prove that each item became post-quantum.
+Clone the repository https://github.com/linnoff88-dev/arckhe-pos-quantico (if the folder already exists, or if you are already inside it, update it with git pull) and read the README and the ROADMAP. Run the kit's test (./pqc teste) and tell me whether the measurement works on this machine. Then ask me where my code is and run the discovery with those folders (./pqc descobre --codigo <pasta>: it only lists, it measures nothing). Show me what it found, ask me if I have sites or servers it didn't find (a site at a hosting provider, a server in the cloud) and which of those addresses are mine and can be measured (save this in escopo.txt, from modelos/escopo.exemplo.txt, with the folders of my code in codigo lines and the outside sites and servers in site and ssh lines, so every round measures them without me repeating them), for how many years the data that goes through each one needs to stay secret and for how many years each signing key needs to stay valid (save this in segredo.txt, with separate "assinatura" lines for the keys, from modelos/segredo.exemplo.txt, so the report can apply Mosca's rule). Run the audit (./pqc auditoria: it uses escopo.txt on its own and only reads) and explain to me in simple language the four answers: what I have, what is vulnerable (the urgent part, key exchange and ciphers, and what can wait, signatures, except the long-lived keys), what could not be verified, and what changed since the last audit. Do not change any configuration or code before my yes. With my yes: build my plan from modelos/plano-migracao.md, prepare one swap at a time with a backup copy and test before applying, and run the audit again at the end to prove that each item became post-quantum.
 ```
 
 Build from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese) · Understand the subject: [ROADMAP.md](ROADMAP.md) (in Portuguese) · Changes: [CHANGELOG.md](CHANGELOG.md) (in Portuguese)
@@ -90,7 +90,7 @@ Sources: [CISA, category list](https://www.cisa.gov/news-events/news/cisa-releas
 No library to install: it uses Node 24.7+ (which ships OpenSSL 3.5, with ML-KEM and ML-DSA) and the system tools (`ssh`, `ssh-keygen`, `openssl`). Everything is **read-only**: nothing changes the machine's configuration.
 
 ```bash
-git clone https://github.com/inematds/pos-quantico && cd pos-quantico
+git clone https://github.com/linnoff88-dev/arckhe-pos-quantico && cd pos-quantico
 ./pqc teste          # → 102/102 ok (with --rede: 106/106)
 ./pqc descobre --codigo ~/seu-app                 # lists what it found, measuring nothing
 cp modelos/escopo.exemplo.txt escopo.txt          # and say what may be measured
@@ -171,9 +171,9 @@ States of each item:
 ## Real example (from this machine, 12/03/2026)
 
 ```
-$ ./pqc site cloudflare.com inema.club google.com example.com
+$ ./pqc site cloudflare.com arckhe google.com example.com
 pq-hibrido   cloudflare.com:443               X25519MLKEM768  · cert ecdsa-prime256v1
-pq-hibrido   inema.club:443                   X25519MLKEM768  · cert rsa 2048
+pq-hibrido   arckhe:443                   X25519MLKEM768  · cert rsa 2048
 pq-hibrido   google.com:443                   X25519MLKEM768  · cert ecdsa-prime256v1
 pq-hibrido   example.com:443                  X25519MLKEM768  · cert ecdsa-prime256v1
 

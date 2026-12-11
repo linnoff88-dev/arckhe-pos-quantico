@@ -1,6 +1,6 @@
 # Kit poscuántico: cómo salir de RSA
 
-[![Kit poscuántico: salga de RSA](guia/assets/banner-es.jpg)](https://inematds.github.io/pos-quantico/guia/es/)
+[![Kit poscuántico: salga de RSA](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-pos-quantico/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ RSA y las curvas elípticas son los candados que protegen casi todo internet, y 
 
 ## 📖 Guía de uso
 
-Guía completa (qué es, para quién, cómo empezar): **https://inematds.github.io/pos-quantico/guia/es/**
+Guía completa (qué es, para quién, cómo empezar): **https://linnoff88-dev.github.io/arckhe-pos-quantico/guia/es/**
 
 ## Para empezar, pegue este pedido en su IA
 
 Abra Claude Code o Codex en cualquier carpeta y pegue:
 
 ```text
-Clona el repositorio https://github.com/inematds/pos-quantico (si la carpeta ya existe, o si ya estás dentro de ella, actualiza con git pull) y lee el README y el ROADMAP. Corre la prueba del kit (./pqc teste) y dime si la medición funciona en esta máquina. Después pregúntame dónde está mi código y corre el descubrimiento con esas carpetas (./pqc descobre --codigo <pasta>: solo lista, no mide nada). Muéstrame lo que encontró, pregúntame si tengo sitios o servidores que no encontró (un sitio en un proveedor, un servidor en la nube) y cuáles de esas direcciones son mías y se pueden medir (guárdalo en escopo.txt, a partir de modelos/escopo.exemplo.txt, con las carpetas de mi código en líneas codigo y los sitios y servidores de fuera en líneas site y ssh, para que cada ronda mida sin que yo repita), por cuántos años el dato que pasa por cada una tiene que seguir en secreto y por cuántos años cada clave de firma tiene que seguir siendo válida (guárdalo en segredo.txt, con líneas "assinatura" separadas para las claves, a partir de modelos/segredo.exemplo.txt, para que el informe aplique la regla de Mosca). Corre la auditoría (./pqc auditoria: usa el escopo.txt sola y solo lee) y explícame en lenguaje simple las cuatro respuestas: qué tengo, qué está vulnerable (lo urgente, cambio de clave y cifrado, y lo que puede esperar, firmas, menos las claves de vida larga), qué no se pudo verificar y qué cambió desde la última auditoría. No cambies ninguna configuración ni código antes de mi sí. Con mi sí: arma mi plan a partir de modelos/plano-migracao.md, prepara un cambio a la vez con copia de seguridad y prueba antes de aplicar, y corre la auditoría otra vez al final para demostrar que cada ítem pasó a ser poscuántico.
+Clona el repositorio https://github.com/linnoff88-dev/arckhe-pos-quantico (si la carpeta ya existe, o si ya estás dentro de ella, actualiza con git pull) y lee el README y el ROADMAP. Corre la prueba del kit (./pqc teste) y dime si la medición funciona en esta máquina. Después pregúntame dónde está mi código y corre el descubrimiento con esas carpetas (./pqc descobre --codigo <pasta>: solo lista, no mide nada). Muéstrame lo que encontró, pregúntame si tengo sitios o servidores que no encontró (un sitio en un proveedor, un servidor en la nube) y cuáles de esas direcciones son mías y se pueden medir (guárdalo en escopo.txt, a partir de modelos/escopo.exemplo.txt, con las carpetas de mi código en líneas codigo y los sitios y servidores de fuera en líneas site y ssh, para que cada ronda mida sin que yo repita), por cuántos años el dato que pasa por cada una tiene que seguir en secreto y por cuántos años cada clave de firma tiene que seguir siendo válida (guárdalo en segredo.txt, con líneas "assinatura" separadas para las claves, a partir de modelos/segredo.exemplo.txt, para que el informe aplique la regla de Mosca). Corre la auditoría (./pqc auditoria: usa el escopo.txt sola y solo lee) y explícame en lenguaje simple las cuatro respuestas: qué tengo, qué está vulnerable (lo urgente, cambio de clave y cifrado, y lo que puede esperar, firmas, menos las claves de vida larga), qué no se pudo verificar y qué cambió desde la última auditoría. No cambies ninguna configuración ni código antes de mi sí. Con mi sí: arma mi plan a partir de modelos/plano-migracao.md, prepara un cambio a la vez con copia de seguridad y prueba antes de aplicar, y corre la auditoría otra vez al final para demostrar que cada ítem pasó a ser poscuántico.
 ```
 
 Construir desde cero: [PLAYBOOK.md](PLAYBOOK.md) (en portugués) · Entender el tema: [ROADMAP.md](ROADMAP.md) (en portugués) · Cambios: [CHANGELOG.md](CHANGELOG.md) (en portugués)
@@ -90,7 +90,7 @@ Fuentes: [CISA, lista de categorías](https://www.cisa.gov/news-events/news/cisa
 Sin bibliotecas que instalar: usa Node 24.7+ (que trae OpenSSL 3.5, con ML-KEM y ML-DSA) y las herramientas del sistema (`ssh`, `ssh-keygen`, `openssl`). Todo es **solo lectura**: nada cambia la configuración de la máquina.
 
 ```bash
-git clone https://github.com/inematds/pos-quantico && cd pos-quantico
+git clone https://github.com/linnoff88-dev/arckhe-pos-quantico && cd pos-quantico
 ./pqc teste          # → 102/102 ok (con --rede: 106/106)
 ./pqc descobre --codigo ~/seu-app                 # lista lo que encontró, sin medir
 cp modelos/escopo.exemplo.txt escopo.txt          # y di qué se puede medir
@@ -171,9 +171,9 @@ Estados de cada ítem:
 ## Ejemplo real (de esta máquina, 03/12/2026)
 
 ```
-$ ./pqc site cloudflare.com inema.club google.com example.com
+$ ./pqc site cloudflare.com arckhe google.com example.com
 pq-hibrido   cloudflare.com:443               X25519MLKEM768  · cert ecdsa-prime256v1
-pq-hibrido   inema.club:443                   X25519MLKEM768  · cert rsa 2048
+pq-hibrido   arckhe:443                   X25519MLKEM768  · cert rsa 2048
 pq-hibrido   google.com:443                   X25519MLKEM768  · cert ecdsa-prime256v1
 pq-hibrido   example.com:443                  X25519MLKEM768  · cert ecdsa-prime256v1
 

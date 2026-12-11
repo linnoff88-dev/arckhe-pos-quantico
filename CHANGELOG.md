@@ -27,7 +27,7 @@ Versão do kit instalado: `./pqc versao`. Para atualizar: `git pull` e depois `.
 
 **Novo**
 - O `escopo.txt` aceita três linhas novas, e toda rodada usa sozinha, inclusive a agendada:
-  - `site inema.club`: um site que a descoberta não acha (num provedor, por exemplo). Também `site loja.com.br:8443` e, para e-mail e banco, `site smtp://…`, `imap://…`, `pop3://…` e `postgres://…`.
+  - `site arckhe`: um site que a descoberta não acha (num provedor, por exemplo). Também `site loja.com.br:8443` e, para e-mail e banco, `site smtp://…`, `imap://…`, `pop3://…` e `postgres://…`.
   - `ssh servidor.com.br`: um servidor de acesso remoto (outra porta: `ssh servidor.com.br:2222`).
   - `codigo /srv/app`: uma pasta de código para procurar endereços e uso de RSA. Caminho relativo vale a partir da pasta do `escopo.txt`.
 - Uma linha `site` ou `ssh` já autoriza medir aquele endereço, como o `--sites` e o `--ssh`. Uma regra `fora` continua vencendo.

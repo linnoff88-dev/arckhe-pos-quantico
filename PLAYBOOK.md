@@ -93,7 +93,7 @@ pos-quantico/
 
 Há dois caminhos. Escolha um:
 - **Construir com agente (padrão deste playbook):** comece pelo passo 1 e use o prompt de cada passo. O arquivo do repo serve de gabarito.
-- **Copiar:** em vez do passo 1, rode `git clone https://github.com/inematds/pos-quantico && cd pos-quantico`. Pule os prompts e rode só as conferências.
+- **Copiar:** em vez do passo 1, rode `git clone https://github.com/linnoff88-dev/arckhe-pos-quantico && cd pos-quantico`. Pule os prompts e rode só as conferências.
 
 Os passos 4, 5 e 8 conectam em cloudflare.com e github.com, e a conferência do passo 13 em smtp.gmail.com. Sem internet, use a conferência local do passo 10 (servidores TLS em 127.0.0.1) e, para o STARTTLS, os testes do passo 14 (servidores falsos em 127.0.0.1).
 
@@ -101,7 +101,7 @@ Os passos 4, 5 e 8 conectam em cloudflare.com e github.com, e a conferência do 
 🧠 você
 
 ```bash
-mkdir -p ~/projetos/pos-quantico/{kit/lib,configs/ssh,configs/tls,configs/agendamento,modelos,testes} && cd ~/projetos/pos-quantico
+mkdir -p ~/projetos/arckhe-pos-quantico/{kit/lib,configs/ssh,configs/tls,configs/agendamento,modelos,testes} && cd ~/projetos/pos-quantico
 git init && printf 'saida/\nnode_modules/\nsegredo.txt\nescopo.txt\n' > .gitignore
 ```
 Conferência: `ls` → `configs  kit  modelos  testes`
@@ -206,7 +206,7 @@ Esta é a peça que mostra como trocar RSA **no seu código**. A cifra híbrida 
 ```js
 const { sharedKey: ssK, ciphertext: ctK } = crypto.encapsulate(pubMlkem);        // ML-KEM-768
 const ssX = crypto.diffieHellman({ privateKey: eph.privateKey, publicKey: pubX }); // X25519
-const k = crypto.hkdfSync('sha256', Buffer.concat([ssX, ssK]), Buffer.concat([ctK, ephPub]), 'inema-pqc-demo-v1', 32);
+const k = crypto.hkdfSync('sha256', Buffer.concat([ssX, ssK]), Buffer.concat([ctK, ephPub]), 'arckhe-pqc-demo-v1', 32);
 // k → AES-256-GCM
 ```
 A assinatura usa `crypto.sign(null, dados, chaveMlDsa65)`.

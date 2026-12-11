@@ -198,7 +198,7 @@ confere "arquivo de prazos inválido é recusado"    '! node "$RAIZ/kit/relatori
 
 echo "== escopo"
 esc() { node -e 'import(process.argv[1]).then(m=>{const r=m.leEscopo(process.argv[2].replace(/;/g,"\n"));console.log(m.noEscopo(process.argv[3],r))})' "$RAIZ/kit/lib/escopo.mjs" "$1" "$2"; }
-confere "domínio cobre subdomínio"                '[ "$(esc "dentro inema.club" api.inema.club:443)" = dentro ] && [ "$(esc "dentro inema.club" xinema.club:443)" = pendente ]'
+confere "domínio cobre subdomínio"                '[ "$(esc "dentro arckhe" api.arckhe:443)" = dentro ] && [ "$(esc "dentro arckhe" xinema.club:443)" = pendente ]'
 confere "faixa /24 e 'fora' vence 'dentro'"       '[ "$(esc "dentro 10.0.0.0/24;fora 10.0.0.9" 10.0.0.5:22)" = dentro ] && [ "$(esc "dentro 10.0.0.0/24;fora 10.0.0.9" 10.0.0.9:22)" = fora ] && [ "$(esc "dentro 10.0.0.0/24" 10.0.1.5:22)" = pendente ]'
 confere "regra com porta só vale para a porta"    '[ "$(esc "dentro db.interno:5432" db.interno:5432)" = dentro ] && [ "$(esc "dentro db.interno:5432" db.interno:22)" = pendente ]'
 confere "sem escopo, tudo é pendente"             '[ "$(esc "" a.com:443)" = pendente ]'
